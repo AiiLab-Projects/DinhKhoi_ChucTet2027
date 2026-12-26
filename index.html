@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp Chúc Tết</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#b3001b; --dark:#7a0012; --gold:#ffd24a; --cream:#fff6e0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:'Be Vietnam Pro',sans-serif; color:var(--cream);
+    background:radial-gradient(circle at top,#d6102c 0%,var(--red) 40%,var(--dark) 100%) fixed;
+    min-height:100vh; overflow-x:hidden;
+  }
+  #petals { position:fixed; inset:0; pointer-events:none; z-index:5; }
+  .petal { position:absolute; top:-30px; font-size:20px; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+
+  .card { max-width:900px; margin:0 auto; padding:40px 20px 60px; position:relative; z-index:2; text-align:center; }
+  .lantern { font-size:56px; display:inline-block; animation:sway 3s ease-in-out infinite; transform-origin:top center; }
+  .lantern:nth-child(even){ animation-delay:-1.5s; }
+  @keyframes sway { 50% { transform:rotate(8deg); } 0%,100% { transform:rotate(-8deg); } }
+
+  .year { font-family:'Playfair Display',serif; letter-spacing:4px; color:var(--gold); margin-top:10px; font-size:1rem; text-transform:uppercase; }
+  h1 {
+    font-family:'Dancing Script',cursive; font-size:clamp(3rem,10vw,6rem); color:var(--gold);
+    text-shadow:0 4px 18px rgba(0,0,0,.45); line-height:1.1; margin:8px 0 4px;
+  }
+  .sub { font-size:1.15rem; opacity:.95; }
+
+  .wishes { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin:36px 0; }
+  .wish {
+    background:rgba(255,246,224,.1); border:1.5px solid var(--gold); border-radius:16px;
+    padding:20px 14px; backdrop-filter:blur(2px); transition:transform .25s;
+  }
+  .wish:hover { transform:translateY(-6px) scale(1.03); }
+  .wish .icon { font-size:2.2rem; }
+  .wish h3 { font-family:'Playfair Display',serif; color:var(--gold); margin:6px 0; }
+  .wish p { font-size:.95rem; line-height:1.5; }
+
+  .poem {
+    font-family:'Playfair Display',serif; font-size:1.25rem; line-height:1.9; color:var(--gold);
+    margin:30px auto; max-width:560px; padding:20px; border-top:2px dashed var(--gold); border-bottom:2px dashed var(--gold);
+  }
+
+  h2 { font-family:'Dancing Script',cursive; font-size:2.6rem; color:var(--gold); margin:30px 0 6px; }
+  .hint { font-size:.85rem; opacity:.75; margin-bottom:18px; }
+
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .frame {
+    background:var(--cream); padding:10px 10px 14px; border-radius:6px; color:#5a0a14;
+    box-shadow:0 10px 28px rgba(0,0,0,.4); transform:rotate(var(--r,0deg)); transition:transform .25s; cursor:pointer;
+  }
+  .frame:nth-child(odd){ --r:-2deg; } .frame:nth-child(even){ --r:2deg; }
+  .frame:hover { transform:rotate(0) scale(1.05); z-index:3; }
+  .frame .ph {
+    aspect-ratio:4/3; background:#f0dfbb; border-radius:3px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center; font-size:.9rem; color:#8a6a3a; text-align:center; padding:8px;
+  }
+  .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+  .frame .cap { font-family:'Dancing Script',cursive; font-size:1.5rem; margin-top:8px; outline:none; }
+
+  .family { margin-top:40px; font-size:1.1rem; }
+  .family b { font-family:'Dancing Script',cursive; font-size:2.2rem; color:var(--gold); display:block; margin-top:6px; }
+
+  .tools { margin-top:30px; }
+  button {
+    background:var(--gold); color:var(--dark); border:0; border-radius:30px; padding:10px 22px;
+    font-weight:600; font-family:inherit; cursor:pointer; margin:4px;
+  }
+  button:hover { filter:brightness(1.1); }
+  @media print { #petals,.tools,.hint { display:none; } }
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<div class="card">
+  <div><span class="lantern">🏮</span> <span class="lantern">🏮</span> <span class="lantern">🏮</span></div>
+  <p class="year" id="year">Xuân Đinh Mùi 2027</p>
+  <h1>Chúc Mừng Năm Mới</h1>
+  <p class="sub">Gia đình <span id="fam" contenteditable="true">chúng con</span> kính chúc mọi người một năm mới an khang thịnh vượng!</p>
+
+  <div class="wishes">
+    <div class="wish"><div class="icon">💖</div><h3>Sức khỏe</h3><p>Dồi dào sức khỏe, thân tâm an lạc, bình an suốt bốn mùa.</p></div>
+    <div class="wish"><div class="icon">💰</div><h3>Tài lộc</h3><p>Làm ăn phát đạt, tiền vào như nước, vạn sự hanh thông.</p></div>
+    <div class="wish"><div class="icon">🏡</div><h3>Gia đình</h3><p>Gia đình êm ấm, con cháu thảo hiền, sum vầy hạnh phúc.</p></div>
+    <div class="wish"><div class="icon">🌸</div><h3>Vạn sự như ý</h3><p>Mọi điều ước đều thành, mỗi ngày trôi qua là một niềm vui.</p></div>
+  </div>
+
+  <div class="poem">
+    Xuân về chúc phúc đầy nhà,<br>
+    Cha mẹ mạnh khỏe, con cháu hiền hòa.<br>
+    Năm mới bình an, tiền tài phát lộc,<br>
+    Sum vầy hạnh phúc, vạn sự như ý!
+  </div>
+
+  <h2>Khoảnh khắc gia đình</h2>
+  <p class="hint">Bấm vào khung để chọn ảnh. Bấm vào dòng chữ bên dưới ảnh để sửa chú thích.</p>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="family">
+    Thân ái,
+    <b id="sign" contenteditable="true">Gia đình bạn</b>
+  </div>
+
+  <div class="tools">
+    <button onclick="addSlot()">➕ Thêm khung ảnh</button>
+    <button onclick="window.print()">🖨️ In / Lưu PDF</button>
+  </div>
+</div>
+
+<input type="file" id="picker" accept="image/*" hidden>
+
+<script>
+  // ---- Cấu hình: sửa tại đây ----
+  const CONFIG = {
+    photos: [
+      { src:'images/anh1.jpg', cap:'Cả nhà sum vầy' },
+      { src:'images/anh2.jpg', cap:'Ông bà' },
+      { src:'images/anh3.jpg', cap:'Ba mẹ' },
+      { src:'images/anh4.jpg', cap:'Các con' },
+    ]
+  };
+
+  // Hoa mai / đào rơi
+  const petals = document.getElementById('petals');
+  const icons = ['🌸','🌼','🏵️','✨','🧧'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = icons[i % icons.length];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (14 + Math.random()*16) + 'px';
+    p.style.animationDuration = (7 + Math.random()*9) + 's';
+    p.style.animationDelay = (-Math.random()*12) + 's';
+    petals.appendChild(p);
+  }
+
+  // Thư viện ảnh
+  const gallery = document.getElementById('gallery');
+  const picker = document.getElementById('picker');
+  let target = null;
+
+  function addSlot(photo = { src:'', cap:'Chú thích' }) {
+    const f = document.createElement('div');
+    f.className = 'frame';
+    f.innerHTML = '<div class="ph"></div><div class="cap" contenteditable="true"></div>';
+    f.querySelector('.cap').textContent = photo.cap;
+    const ph = f.querySelector('.ph');
+    const empty = () => { ph.textContent = '📷 Bấm để chọn ảnh'; };
+    if (photo.src) {
+      const img = new Image();
+      img.onload = () => { ph.textContent = ''; ph.appendChild(img); };
+      img.onerror = empty;
+      img.src = photo.src;
+      empty();
+    } else empty();
+    f.addEventListener('click', e => {
+      if (e.target.classList.contains('cap')) return;
+      target = ph; picker.click();
+    });
+    gallery.appendChild(f);
+  }
+
+  picker.addEventListener('change', () => {
+    const file = picker.files[0];
+    if (!file || !target) return;
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    target.textContent = '';
+    target.appendChild(img);
+    picker.value = '';
+  });
+
+  CONFIG.photos.forEach(addSlot);
+</script>
+</body>
+</html>
