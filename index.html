@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thiệp Chúc Tết</title>
+<title>Thiệp Chúc Tết - Trần Lê Đình Khôi</title>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root { --red:#b3001b; --dark:#7a0012; --gold:#ffd24a; --cream:#fff6e0; }
@@ -70,39 +70,98 @@
     font-weight:600; font-family:inherit; cursor:pointer; margin:4px;
   }
   button:hover { filter:brightness(1.1); }
-  @media print { #petals,.tools,.hint { display:none; } }
+  @media print { #petals,.tools,.hint,#intro { display:none; } }
+
+  /* ---- Màn hình mở đầu ---- */
+  body.locked { overflow:hidden; }
+  body.locked .card { visibility:hidden; }
+  .card { animation:reveal 1.2s ease both; animation-play-state:paused; }
+  body:not(.locked) .card { animation-play-state:running; }
+  @keyframes reveal { from { opacity:0; transform:translateY(40px) scale(.96); } }
+
+  #intro {
+    position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(circle at center,#d6102c 0%,var(--red) 45%,var(--dark) 100%);
+    transition:opacity 1s ease, visibility 1s; text-align:center; padding:20px;
+  }
+  #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  #intro .top { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-around; }
+  #intro .top .lantern { font-size:70px; }
+  #intro h2 { margin:0 0 4px; font-size:clamp(2rem,7vw,3.2rem); }
+  #intro .tap { color:var(--cream); opacity:.85; margin-top:34px; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.35; transform:scale(1.05); } }
+
+  .envelope { position:relative; width:min(320px,80vw); aspect-ratio:3/2; margin-top:50px; cursor:pointer; transition:transform .3s; }
+  .envelope:hover { transform:scale(1.04) rotate(-1deg); }
+  .envelope .body { position:absolute; inset:0; background:#e0142f; border:3px solid var(--gold); border-radius:8px; box-shadow:0 18px 40px rgba(0,0,0,.5); z-index:3;
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%); }
+  .envelope .back { position:absolute; inset:0; background:#9c0016; border-radius:8px; z-index:1; }
+  .envelope .letter {
+    position:absolute; left:6%; right:6%; top:8%; bottom:8%; background:var(--cream); border-radius:6px; z-index:2;
+    display:flex; align-items:center; justify-content:center; flex-direction:column; color:var(--red);
+    font-family:'Dancing Script',cursive; font-size:1.9rem; line-height:1.2; transition:transform 1s ease .5s;
+  }
+  .envelope .flap {
+    position:absolute; left:0; right:0; top:0; height:55%; background:#c20f27; border:3px solid var(--gold); border-bottom:0;
+    clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .7s ease, z-index 0s .35s; z-index:4;
+  }
+  .envelope .seal {
+    position:absolute; left:50%; top:46%; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%; z-index:5;
+    background:radial-gradient(circle at 35% 30%,#ffe58a,#d9a300); color:var(--dark); font-family:'Playfair Display',serif; font-weight:900;
+    font-size:1.8rem; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(0,0,0,.5); transition:opacity .3s;
+  }
+  .envelope.open .seal { opacity:0; }
+  .envelope.open .flap { transform:rotateX(180deg); z-index:0; }
+  .envelope.open .letter { transform:translateY(-70%) scale(1.08); z-index:6; }
+
+  .confetti { position:fixed; top:-20px; z-index:30; pointer-events:none; animation:fall linear forwards; }
 </style>
 </head>
 <body>
 <div id="petals"></div>
 
+<div id="intro">
+  <div class="top"><span class="lantern">🏮</span><span class="lantern">🏮</span><span class="lantern">🏮</span></div>
+  <p class="year">Xuân Đinh Mùi 2027</p>
+  <h2 style="font-family:'Dancing Script',cursive;color:var(--gold)">Con có lời chúc gửi đến cả nhà</h2>
+  <div class="envelope" id="envelope">
+    <div class="back"></div>
+    <div class="letter"><span>Chúc Mừng</span><span>Năm Mới 🌸</span></div>
+    <div class="body"></div>
+    <div class="flap"></div>
+    <div class="seal">福</div>
+  </div>
+  <p class="tap">✨ Chạm vào phong bì để mở thiệp ✨</p>
+  <p style="margin-top:14px;font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--gold)">Từ Khôi gửi cả nhà</p>
+</div>
+
 <div class="card">
   <div><span class="lantern">🏮</span> <span class="lantern">🏮</span> <span class="lantern">🏮</span></div>
   <p class="year" id="year">Xuân Đinh Mùi 2027</p>
   <h1>Chúc Mừng Năm Mới</h1>
-  <p class="sub">Gia đình <span id="fam" contenteditable="true">chúng con</span> kính chúc mọi người một năm mới an khang thịnh vượng!</p>
+  <p class="sub">Con kính chúc <span id="fam" contenteditable="true">ba mẹ và cả nhà</span> một năm mới an khang thịnh vượng!</p>
 
   <div class="wishes">
-    <div class="wish"><div class="icon">💖</div><h3>Sức khỏe</h3><p>Dồi dào sức khỏe, thân tâm an lạc, bình an suốt bốn mùa.</p></div>
-    <div class="wish"><div class="icon">💰</div><h3>Tài lộc</h3><p>Làm ăn phát đạt, tiền vào như nước, vạn sự hanh thông.</p></div>
-    <div class="wish"><div class="icon">🏡</div><h3>Gia đình</h3><p>Gia đình êm ấm, con cháu thảo hiền, sum vầy hạnh phúc.</p></div>
-    <div class="wish"><div class="icon">🌸</div><h3>Vạn sự như ý</h3><p>Mọi điều ước đều thành, mỗi ngày trôi qua là một niềm vui.</p></div>
+    <div class="wish"><div class="icon">💖</div><h3>Sức khỏe</h3><p>Chúc ba mẹ luôn mạnh khỏe, ăn ngon ngủ yên, tươi vui mỗi ngày.</p></div>
+    <div class="wish"><div class="icon">💰</div><h3>Tài lộc</h3><p>Chúc cả nhà năm mới làm ăn thuận lợi, tiền vào như nước, vạn sự hanh thông.</p></div>
+    <div class="wish"><div class="icon">🏡</div><h3>Gia đình</h3><p>Chúc gia đình mình luôn êm ấm, yêu thương và sum vầy bên nhau.</p></div>
+    <div class="wish"><div class="icon">🌸</div><h3>Vạn sự như ý</h3><p>Chúc mọi điều ba mẹ mong ước đều thành, mỗi ngày là một niềm vui.</p></div>
   </div>
 
   <div class="poem">
-    Xuân về chúc phúc đầy nhà,<br>
-    Cha mẹ mạnh khỏe, con cháu hiền hòa.<br>
-    Năm mới bình an, tiền tài phát lộc,<br>
-    Sum vầy hạnh phúc, vạn sự như ý!
+    Xuân về con gửi lời thương,<br>
+    Chúc ba mẹ khỏe, bình an vẹn toàn.<br>
+    Con xin hứa sống ngoan ngoãn,<br>
+    Để nhà mình mãi hân hoan vui cười!
   </div>
 
-  <h2>Khoảnh khắc gia đình</h2>
+  <h2>Cả nhà mình</h2>
   <p class="hint">Bấm vào khung để chọn ảnh. Bấm vào dòng chữ bên dưới ảnh để sửa chú thích.</p>
   <div class="gallery" id="gallery"></div>
 
   <div class="family">
-    Thân ái,
-    <b id="sign" contenteditable="true">Gia đình bạn</b>
+    Con yêu ba mẹ và cả nhà rất nhiều ❤️
+    <b id="sign" contenteditable="true">Con của ba mẹ<br>Trần Lê Đình Khôi</b>
   </div>
 
   <div class="tools">
@@ -175,6 +234,32 @@
   });
 
   CONFIG.photos.forEach(addSlot);
+
+  // Màn hình mở đầu
+  document.body.classList.add('locked');
+  const envelope = document.getElementById('envelope');
+  const intro = document.getElementById('intro');
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('open')) return;
+    envelope.classList.add('open');
+    const bits = ['🧧','🌸','✨','🎊','💮'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('span');
+      c.className = 'confetti';
+      c.textContent = bits[i % bits.length];
+      c.style.left = Math.random()*100 + 'vw';
+      c.style.fontSize = (16 + Math.random()*18) + 'px';
+      c.style.animationDuration = (2 + Math.random()*2.5) + 's';
+      c.style.animationDelay = (Math.random()*0.8) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+    setTimeout(() => {
+      intro.classList.add('hide');
+      document.body.classList.remove('locked');
+      window.scrollTo(0, 0);
+    }, 2600);
+  });
 </script>
 </body>
 </html>
